@@ -104,7 +104,7 @@
     for (const [k, v] of Object.entries(extra || {})) if (v) u.searchParams.set(k, v);
     return u.href;
   }
-  const inviteText = url => `السلام عليكم، أجمع روابط حسابات LinkedIn لزملائنا للتواصل المهني. أرجو تعبئة هذا النموذج القصير (أقل من دقيقة):\n${url}\n\nHi! I'm collecting LinkedIn profile links for professional networking. Please fill in this one-minute form:\n${url}`;
+  const inviteText = url => `السلام عليكم ورحمة الله،\nبمناسبة «لمة المحترفين 4» (الخميس 24 – الجمعة 25 ديسمبر 2026)، يجمع نادي المحترفين السودانيين روابط حسابات LinkedIn للتواصل المهني بين الأعضاء والمشاركين. أرجو تعبئة هذا النموذج القصير (أقل من دقيقة):\n${url}\n\nHello! Ahead of “Lammat Al-Muhtarifeen 4” (24–25 December 2026), the Sudanese Professionals Club is collecting LinkedIn profile links for professional networking. Please fill in this one-minute form:\n${url}`;
 
   function drawQR() {
     const url = shareUrl();

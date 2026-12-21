@@ -115,6 +115,8 @@
   let noBackend = false;   // true on a static host (GitHub Pages) when config.js has no endpoint yet
 
   function t(k) { return T[lang][k]; }
+  // A config value can be one text, or {ar: …, en: …}
+  function pick(v) { return v && typeof v === 'object' && !Array.isArray(v) ? (v[lang] || v.ar || v.en) : v; }
 
   function renderCountries() {
     const sel = $('cc'), cur = sel.value || params.get('cc') || CFG.defaultCountry || '966';
@@ -132,9 +134,16 @@
     d.lang = lang; d.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.title = t('title');
     document.querySelectorAll('[data-t]').forEach(el => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
-    $('consentText').textContent = t('consent')(String(CFG.organiser || '').trim());
+    $('consentText').textContent = t('consent')(String(pick(CFG.organiser) || '').trim());
     $('lang').textContent = lang === 'ar' ? 'English' : 'العربية';
-    $('eventName').textContent = String(CFG.eventName || '');
+    const dateBox = $('eventDate');
+    if (dateBox) {
+      dateBox.textContent = '';
+      for (const part of [].concat(pick(CFG.eventDate) || [])) {
+        const sp = document.createElement('span'); sp.textContent = String(part); dateBox.appendChild(sp);
+      }
+      dateBox.hidden = !dateBox.childNodes.length;
+    }
     if (IS_MOBILE) {
       $('open').textContent = t('openM');
       $('altTip').textContent = IS_ANDROID ? t('altAndroid') : t('altIOS');

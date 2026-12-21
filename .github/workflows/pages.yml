@@ -23,6 +23,13 @@ jobs:
         with:
           node-version: 22
       - run: node tests/unit.test.js
+      - name: Check the Google Sheets address in config.js answers
+        run: |
+          url=$(grep -oE 'https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec' public/config.js || true)
+          if [ -z "$url" ]; then echo "No Apps Script address set"; exit 0; fi
+          reply=$(curl -sSL --max-time 30 "$url" || true)
+          echo "Reply: $reply"
+          if echo "$reply" | grep -q '"service":"linkedin-collector"'; then echo "Apps Script OK"; else echo "::warning::The Apps Script address did not answer as expected. Check that the deployment's access is set to Anyone."; fi
 
   deploy:
     needs: test

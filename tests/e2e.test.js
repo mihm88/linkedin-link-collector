@@ -13,6 +13,14 @@ const KEY = 'test-admin-key-123456';
 const BASE = `http://localhost:${PORT}`;
 const SHOTS = process.env.SHOTS_DIR || '';
 
+// The tests use the local server, never the real Google Sheet in config.js
+const CONFIG_JS = fs.readFileSync(path.join(__dirname, '../public/config.js'), 'utf8').replace(/endpoint:\s*"[^"]*"/, 'endpoint: ""');
+async function localConfig(c) {
+  await c.route('**/config.js', r => r.fulfill({ status: 200, contentType: 'text/javascript', body: CONFIG_JS }));
+  await c.route(/script\.google\.com/, r => r.abort());
+  return c;
+}
+
 (async () => {
   const srv = spawn(process.execPath, [path.join(__dirname, '../server/server.js')], {
     env: Object.assign({}, process.env, { PORT: String(PORT), DATA_DIR: DATA, ADMIN_KEY: KEY, BASE_URL: BASE }), stdio: ['ignore', 'pipe', 'inherit']
@@ -20,7 +28,7 @@ const SHOTS = process.env.SHOTS_DIR || '';
   await new Promise(r => srv.stdout.once('data', r));
   const browser = await chromium.launch();
   try {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: SHOTS ? 2 : 1 });
+    const ctx = await localConfig(await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: SHOTS ? 2 : 1 }));
     await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE });
     await ctx.route(/linkedin\.com/, r => r.fulfill({ status: 200, body: 'linkedin stub' }));
     const page = await ctx.newPage();
@@ -30,6 +38,9 @@ const SHOTS = process.env.SHOTS_DIR || '';
     // Personalised link pre-fills name and phone
     await page.goto(`${BASE}/?n=${encodeURIComponent('محمد أحمد')}&p=0551234567&src=whatsapp`);
     assert.strictEqual(await page.inputValue('#name'), 'محمد أحمد');
+    assert.ok((await page.textContent('#consentText')).includes('نادي المحترفين السودانيين'));
+    assert.strictEqual(await page.textContent('#eventDate'), 'الخميس 24الجمعة 25 ديسمبر 2026');
+    assert.ok(await page.evaluate(() => [...document.images].every(i => i.complete && i.naturalWidth > 0)), 'logos load');
     assert.strictEqual(await page.inputValue('#phone'), '0551234567');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'page wider than screen');
     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'form-ar.png'), fullPage: true });
@@ -85,7 +96,8 @@ const SHOTS = process.env.SHOTS_DIR || '';
     assert.strictEqual((await fetch(`${BASE}/..%2fserver/server.js`)).status, 403);
 
     // Admin page
-    const adm = await browser.newPage({ viewport: { width: 1200, height: 900 }, deviceScaleFactor: SHOTS ? 2 : 1 });
+    const admCtx = await localConfig(await browser.newContext({ viewport: { width: 1200, height: 900 }, deviceScaleFactor: SHOTS ? 2 : 1 }));
+    const adm = await admCtx.newPage();
     adm.on('pageerror', e => errors.push('admin: ' + e.message));
     await adm.goto(`${BASE}/admin`);
     await adm.fill('#key', KEY);
@@ -106,7 +118,7 @@ const SHOTS = process.env.SHOTS_DIR || '';
     // Phones: app-copy steps shown, browser fallback (intent: link on Android, long-press tip on iPhone)
     const { devices } = require('playwright');
     for (const dev of ['Pixel 7', 'iPhone 14']) {
-      const mctx = await browser.newContext(Object.assign({}, devices[dev], SHOTS ? {} : { deviceScaleFactor: 1 }));
+      const mctx = await localConfig(await browser.newContext(Object.assign({}, devices[dev], SHOTS ? {} : { deviceScaleFactor: 1 })));
       const mp = await mctx.newPage();
       mp.on('pageerror', e => errors.push(dev + ': ' + e.message));
       await mp.goto(`${BASE}/`);
