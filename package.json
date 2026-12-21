@@ -1,0 +1,12 @@
+{
+  "name": "linkedin-link-collector",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Collect LinkedIn profile links, names and phone numbers with consent; saves CSV and JSON.",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node tests/unit.test.js && node tests/e2e.test.js"
+  }
+}
