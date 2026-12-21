@@ -113,6 +113,12 @@ function readRows_() {
 
 /** Sheet menu: export CSV + JSON files to the same Drive folder as the sheet. */
 function onOpen() {
+  // Open the sheet on the Responses tab (put first), so new rows are what you see
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sh = ss.getSheetByName(SHEET_NAME);
+    if (sh) { ss.setActiveSheet(sh); ss.moveActiveSheet(1); }
+  } catch (err) {}
   SpreadsheetApp.getUi().createMenu('LinkedIn links')
     .addItem('Export CSV + JSON to Drive', 'exportToDrive')
     .addItem('Show admin key', 'showAdminKey')
