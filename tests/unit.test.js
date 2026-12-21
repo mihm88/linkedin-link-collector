@@ -79,8 +79,9 @@ function makeSheetEnv() {
   };
   const ctx = {
     console, Logger: { log() {} },
-    SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: () => sheet, insertSheet: () => sheet }) },
+    SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: () => sheet, insertSheet: () => sheet }), getUi: () => ({ alert: m => ctx.alerts.push(m) }) },
     PropertiesService: { getScriptProperties: () => ({ getProperty: k => props[k] || null, setProperty: (k, v) => { props[k] = v; } }) },
+    alerts: [],
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     Utilities: { getUuid: () => '0123456789abcdef0123456789abcdef' },
     ContentService: {
@@ -89,8 +90,8 @@ function makeSheetEnv() {
     }
   };
   vm.createContext(ctx);
-  vm.runInContext(fs.readFileSync(path.join(__dirname, '../apps-script/Normalize.gs'), 'utf8'), ctx);
-  vm.runInContext(fs.readFileSync(path.join(__dirname, '../apps-script/Code.gs'), 'utf8'), ctx);
+  // ONE-FILE.gs is what people paste: Code.gs + Normalize.gs in one file
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../apps-script/ONE-FILE.gs'), 'utf8'), ctx);
   return { ctx, grid, props };
 }
 const post = (ctx, body) => JSON.parse(ctx.doPost({ postData: { contents: JSON.stringify(body) } }).text);
@@ -116,6 +117,20 @@ t('setup, insert, upsert by phone, export with key', () => {
   const csv = ctx.doGet({ parameter: { action: 'export', format: 'csv', key: props.ADMIN_KEY } });
   assert.strictEqual(csv.mime, 'csv');
   assert.ok(csv.text.includes('Sara,+249912345678,https://www.linkedin.com/in/sara/'));
+});
+
+t('no setup run needed: first post works, key menu creates the key', () => {
+  const { ctx, grid, props } = makeSheetEnv();
+  assert.strictEqual(post(ctx, { name: 'Ahmed Ali', phone: '0551234567', linkedin: 'linkedin.com/in/ahmed', consent: true }).ok, true);
+  assert.strictEqual(grid[0][0], 'submitted_at');
+  assert.strictEqual(JSON.parse(ctx.doGet({ parameter: { action: 'export', key: '' } }).text).code, 'auth');
+  ctx.showAdminKey();
+  assert.ok(props.ADMIN_KEY && ctx.alerts[0].includes(props.ADMIN_KEY));
+  assert.strictEqual(JSON.parse(ctx.doGet({ parameter: { action: 'export', format: 'json', key: props.ADMIN_KEY } }).text).count, 1);
+});
+t('ONE-FILE.gs is up to date (npm run build:gs)', () => {
+  const r = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+  assert.ok(r('apps-script/ONE-FILE.gs').endsWith(r('apps-script/Code.gs') + '\n' + r('apps-script/Normalize.gs')));
 });
 
 console.log(`\n${n} unit tests passed`);

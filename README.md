@@ -39,13 +39,16 @@ tests/                      اختبارات (npm test)
 
 ## الخيار (أ) — مجاني بلا خادم: Google Sheets + GitHub Pages (الموصى به)
 
-**1. ورقة Google والخلفية**
-1. أنشئ Google Sheet جديدة ← **Extensions ← Apps Script**.
-2. الصق محتوى `apps-script/Code.gs` في `Code.gs`.
-3. أضف ملفًا ثانيًا (**+ ← Script**) باسم `Normalize` والصق فيه `apps-script/Normalize.gs`.
-4. اختر الدالة `setup` واضغط **Run** ووافق على الصلاحيات. ستجد **ADMIN KEY** في السجل (Execution log) — احتفظ به.
-5. **Deploy ← New deployment ← Web app**: Execute as = **Me**، Who has access = **Anyone** ← Deploy.
-6. انسخ الرابط المنتهي بـ `/exec`.
+**1. ورقة Google والخلفية (نحو 3 دقائق، مرة واحدة)**
+1. افتح <https://sheets.new> (ورقة جديدة) وسمّها مثلًا «LinkedIn links – responses».
+2. من القائمة: **Extensions ← Apps Script**.
+3. افتح [`apps-script/ONE-FILE.gs`](apps-script/ONE-FILE.gs) ← زر النسخ (Copy raw file) ← احذف كل ما في `Code.gs` والصقه ← 💾 حفظ.
+4. **Deploy ← New deployment ←** ⚙️ **Web app** ← Execute as: **Me** ← Who has access: **Anyone** ← **Deploy**.
+5. **Authorize access** ← اختر حسابك ← سيظهر «Google hasn't verified this app»: اضغط **Advanced ← Go to … (unsafe) ← Allow**. هذا طبيعي لأن السكربت سكربتك أنت.
+6. انسخ **Web app URL** (ينتهي بـ `/exec`).
+7. أعد تحميل الورقة ← قائمة **LinkedIn links ← Show admin key** ← احتفظ بالمفتاح (للوحة المسؤول فقط).
+
+لا حاجة لتشغيل `setup`: الجدول `Responses` يُنشأ تلقائيًا مع أول رد.
 
 **2. الصفحة (GitHub Pages — جاهزة في هذا المستودع)**
 1. افتح `public/config.js` على GitHub (أيقونة القلم ✏️) وضع الرابط في `endpoint`، واكتب اسم الجهة في `organiser` ← **Commit changes**.
@@ -60,7 +63,7 @@ tests/                      اختبارات (npm test)
 - من قائمة الورقة **LinkedIn links ← Export CSV + JSON to Drive** يُحفظ الملفان في Drive.
 - أو من `admin.html`: الصق المفتاح ← «تنزيل CSV» / «تنزيل JSON».
 
-> بعد أي تعديل على `Code.gs`: Deploy ← Manage deployments ← ✏️ ← Version: **New version**.
+> بعد أي تعديل على الكود: Deploy ← Manage deployments ← ✏️ ← Version: **New version** ← Deploy (يبقى الرابط نفسه).
 
 ---
 

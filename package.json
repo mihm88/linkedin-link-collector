@@ -4,9 +4,12 @@
   "private": true,
   "description": "Collect LinkedIn profile links, names and phone numbers with consent; saves CSV and JSON.",
   "license": "MIT",
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "start": "node server/server.js",
-    "test": "node tests/unit.test.js && node tests/e2e.test.js"
+    "test": "npm run build:gs && node tests/unit.test.js && node tests/e2e.test.js",
+    "build:gs": "node -e \"const f=require('fs');f.copyFileSync('public/lib/normalize.js','apps-script/Normalize.gs');f.writeFileSync('apps-script/ONE-FILE.gs','// Paste this whole file into Code.gs in Apps Script (generated: npm run build:gs)\\n\\n'+f.readFileSync('apps-script/Code.gs','utf8')+'\\n'+f.readFileSync('apps-script/Normalize.gs','utf8'))\""
   }
 }

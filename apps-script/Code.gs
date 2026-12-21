@@ -3,10 +3,11 @@
  *
  * Setup (once):
  *  1. Create a Google Sheet → Extensions → Apps Script.
- *  2. Paste this file as Code.gs, and public/lib/normalize.js as a second file named Normalize.gs.
- *  3. Run the function `setup` once (approve the permissions). The log shows your ADMIN KEY.
- *  4. Deploy → New deployment → type "Web app" → Execute as: Me → Who has access: Anyone → Deploy.
- *  5. Copy the Web app URL (…/exec) into public/config.js → endpoint.
+ *  2. Replace everything in Code.gs with apps-script/ONE-FILE.gs (this file + Normalize.gs together).
+ *  3. Deploy → New deployment → type "Web app" → Execute as: Me → Who has access: Anyone → Deploy
+ *     → Authorize access (choose your account → Advanced → Go to … (unsafe) → Allow).
+ *  4. Copy the Web app URL (…/exec) into public/config.js → endpoint.
+ *  5. Reload the Sheet: menu "LinkedIn links → Show admin key" gives the key for admin.html.
  *
  * After changing this code: Deploy → Manage deployments → edit → Version: New version → Deploy.
  */
@@ -17,14 +18,19 @@ var HEADERS = ['submitted_at', 'updated_at', 'name', 'phone', 'linkedin_url', 'l
 
 function setup() {
   var sh = getSheet_();
+  Logger.log('Sheet ready: ' + sh.getParent().getUrl());
+  Logger.log('ADMIN KEY (keep it private, paste it in admin.html): ' + adminKey_());
+}
+
+/** Returns the admin key, creating it the first time. */
+function adminKey_() {
   var props = PropertiesService.getScriptProperties();
   var key = props.getProperty('ADMIN_KEY');
   if (!key) {
     key = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '').slice(0, 8);
     props.setProperty('ADMIN_KEY', key);
   }
-  Logger.log('Sheet ready: ' + sh.getParent().getUrl());
-  Logger.log('ADMIN KEY (keep it private, paste it in admin.html): ' + key);
+  return key;
 }
 
 function getSheet_() {
@@ -109,7 +115,7 @@ function readRows_() {
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('LinkedIn links')
     .addItem('Export CSV + JSON to Drive', 'exportToDrive')
-    .addItem('Show admin key', 'showKey_')
+    .addItem('Show admin key', 'showAdminKey')
     .addToUi();
 }
 
@@ -124,6 +130,7 @@ function exportToDrive() {
   SpreadsheetApp.getUi().alert('Saved ' + rows.length + ' rows:\n' + csv.getUrl() + '\n' + js.getUrl());
 }
 
-function showKey_() {
-  SpreadsheetApp.getUi().alert('Admin key:\n' + (PropertiesService.getScriptProperties().getProperty('ADMIN_KEY') || 'Run setup() first'));
+function showAdminKey() {
+  getSheet_();
+  SpreadsheetApp.getUi().alert('Admin key (keep it private):\n\n' + adminKey_());
 }
