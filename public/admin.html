@@ -9,13 +9,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#14161a,#e8eeee);--muted:light-dark(#5a6468,#9aa8ab);--line:light-dark(#d9e1e2,#26373b);--brand:#0b6b2e;--brand2:light-dark(#0b6b2e,#5fd38a);--soft:light-dark(#fff4e6,#2a2117);--err:light-dark(#b3261e,#ff8a80)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#fff,#121212);--ink:light-dark(#14161a,#e8eeee);--muted:light-dark(#5a6468,#9aa8ab);--line:light-dark(#d9e1e2,#26373b);--brand:#111;--brand2:#111;--soft:light-dark(#fff4e6,#2a2117);--err:light-dark(#b3261e,#ff8a80)}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
-header{background:#111;color:#fff;padding:18px 16px;border-bottom:8px solid;border-image:linear-gradient(90deg,#111 0 33.3%,#0b6b2e 33.3% 66.6%,#c8102e 66.6%) 1}
+header{background:#fff4e6;color:#111;padding:18px 16px;border-bottom:10px solid;border-image:linear-gradient(90deg,#f05a22 0 50%,#f5951f 50%) 1}
 header .wrap{display:flex;align-items:center;gap:16px}
-header img{height:64px;width:auto;background:#fff;border-radius:14px;padding:6px;flex:none}
+header img{height:64px;width:auto;background:#fff;border:2px solid #111;border-radius:14px;padding:6px;flex:none}
 .wrap{max-width:1200px;margin:0 auto;padding:0 16px}
 header .wrap{padding:0}
 h1{margin:0;font-size:clamp(26px,4vw,36px);line-height:1.1}
@@ -28,7 +28,7 @@ input,textarea,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;b
 textarea{min-height:130px;direction:ltr;text-align:left}
 .ltr{direction:ltr;text-align:left}
 button,.btn{font:inherit;font-weight:500;border-radius:10px;min-height:44px;padding:8px 16px;cursor:pointer;border:1px solid var(--brand2);background:transparent;color:var(--brand2);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.primary{background:var(--brand);color:#fff;border-color:#111}
+.primary{background:#f05a22;color:#111;border-color:#111}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 :focus-visible{outline:3px solid #f5951f;outline-offset:2px}
 .stats{display:flex;flex-wrap:wrap;gap:28px;margin:4px 0 14px}

@@ -14,17 +14,15 @@
       s2hint: 'اضغط الزر لفتح صفحتك الشخصية على LinkedIn، انسخ رابطها، ثم عُد إلى هنا واضغط «الصق رابطي».',
       open: 'افتح صفحتي على LinkedIn', paste: 'الصق رابطي',
       howTitle: 'كيف أنسخ الرابط؟',
-      how1: 'على الكمبيوتر: بعد فتح صفحتك، انسخ العنوان من شريط المتصفح (Ctrl+C).',
-      how2: 'في تطبيق الجوال: افتح ملفك الشخصي ← زر «المزيد» (…) ← «مشاركة الملف الشخصي» أو «إرسال الملف الشخصي» ← «نسخ الرابط».',
-      how3: 'إذا لم تكن مسجّل الدخول، سجّل الدخول أولاً ثم اضغط زر الفتح مرة أخرى.',
+      m1: 'سيفتح تطبيق LinkedIn. إن لم تظهر صفحتك: اضغط صورتك أعلى الشاشة ← «عرض الملف الشخصي» (View profile).',
+      m2: 'في صفحتك اضغط زر «المزيد» (…) More، وهو بجانب زر «إضافة قسم» (Add section).',
+      m3: 'اختر «مشاركة الملف الشخصي عبر» (Share profile via) ← «نسخ» (Copy). قد يظهر باسم «نسخ رابط الملف الشخصي».',
+      m4: 'لا تجد خيار المشاركة؟ من القائمة نفسها اختر «معلومات الاتصال» (Contact info)، وانسخ الرابط تحت «ملفك الشخصي» (Your Profile)، أو اكتبه في خانة الرابط بالأسفل.',
+      m5: 'ارجع إلى هذه الصفحة واضغط «الصق رابطي». ما كتبته محفوظ.',
+      how1: 'على الكمبيوتر: بعد فتح صفحتك انسخ العنوان من شريط المتصفح (Ctrl+C)، أو من «الملف الشخصي العام وعنوان URL» (Public profile & URL) أعلى صفحتك.',
+      how2: 'في تطبيق الجوال: صفحتك ← «المزيد» (…) بجانب «إضافة قسم» ← «مشاركة الملف الشخصي عبر» ← «نسخ». أو: «المزيد» ← «معلومات الاتصال» ← الرابط تحت «ملفك الشخصي».',
+      how3: 'إذا لم تكن مسجّل الدخول، سجّل الدخول أولًا ثم اضغط زر الفتح مرة أخرى.',
       openM: 'افتح LinkedIn وانسخ رابطي',
-      m1: 'سيفتح تطبيق LinkedIn. إن لم تظهر صفحتك، اضغط صورتك ← «عرض الملف الشخصي».',
-      m2: 'اضغط زر «المزيد» (…) في صفحتك.',
-      m3: 'اختر «مشاركة الملف الشخصي عبر…» أو «إرسال الملف الشخصي» ← «نسخ» أو «نسخ الرابط».',
-      m4: 'ارجع إلى هذه الصفحة (زر الرجوع أو من التطبيقات المفتوحة) واضغط «الصق رابطي». ما كتبته محفوظ.',
-      altBtn: 'لا تريد التطبيق؟ افتح الصفحة في المتصفح',
-      altAndroid: 'تفتح في Chrome. ستحتاج تسجيل الدخول هناك إن لم تكن مسجّلًا.',
-      altIOS: 'لا تريد التطبيق؟ اضغط مطوّلًا على الزر الأخضر واختر فتح الرابط في المتصفح بدل التطبيق.',
       liLabel: 'رابط الحساب', found: 'تم التعرّف على الحساب:',
       s3: 'الموافقة والإرسال', send: 'إرسال', sending: 'جارٍ الإرسال…',
       consent: org => `أوافق على مشاركة اسمي ورقم جوالي ورابط حسابي على LinkedIn مع ${org || 'منظّم هذه القائمة'} لغرض التواصل المهني، وأعلم أنه يمكنني طلب حذفها في أي وقت.`,
@@ -52,17 +50,15 @@
       s2hint: 'Tap the button to open your own LinkedIn profile, copy its link, then come back and tap “Paste my link”.',
       open: 'Open my LinkedIn profile', paste: 'Paste my link',
       howTitle: 'How do I copy the link?',
-      how1: 'On a computer: once your profile opens, copy the address from the browser bar (Ctrl+C / ⌘C).',
-      how2: 'In the mobile app: open your profile → “More” (…) → “Share profile” or “Send profile” → “Copy link”.',
+      m1: 'The LinkedIn app opens. If your profile does not show: tap your photo at the top → “View profile”.',
+      m2: 'On your profile, tap the “More” (…) button next to “Add section”.',
+      m3: 'Choose “Share profile via” → “Copy”. It may also read “Copy link to profile”.',
+      m4: 'No share option? In the same menu choose “Contact info” and copy the link under “Your Profile”, or type it into the link box below.',
+      m5: 'Come back to this page and tap “Paste my link”. What you typed is kept.',
+      how1: 'On a computer: once your profile opens, copy the address from the browser bar (Ctrl+C / ⌘C), or from “Public profile & URL” at the top of your profile.',
+      how2: 'In the mobile app: your profile → “More” (…) next to “Add section” → “Share profile via” → “Copy”. Or: “More” → “Contact info” → the link under “Your Profile”.',
       how3: 'Not signed in? Sign in first, then tap the open button again.',
       openM: 'Open LinkedIn and copy my link',
-      m1: 'The LinkedIn app opens. If your profile does not show, tap your photo → “View profile”.',
-      m2: 'Tap the “More” (…) button on your profile.',
-      m3: 'Choose “Share profile via…” or “Send profile” → “Copy” or “Copy link”.',
-      m4: 'Come back to this page (Back button or recent apps) and tap “Paste my link”. What you typed is kept.',
-      altBtn: 'Rather not use the app? Open it in the browser',
-      altAndroid: 'Opens in Chrome. You may need to sign in there.',
-      altIOS: 'Rather not use the app? Press and hold the green button and choose to open the link in the browser instead.',
       liLabel: 'Profile link', found: 'Profile found:',
       s3: 'Consent and send', send: 'Send', sending: 'Sending…',
       consent: org => `I agree to share my name, mobile number and LinkedIn profile link with ${org || 'the organiser of this list'} for professional contact, and I know I can ask for them to be deleted at any time.`,
@@ -97,9 +93,6 @@
   const IS_ANDROID = /Android/i.test(UA);
   const IS_IOS = /iPhone|iPad|iPod/i.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const IS_MOBILE = IS_ANDROID || IS_IOS;
-  const ME = 'https://www.linkedin.com/in/me/';
-  // Android: an intent: link makes Chrome open the page instead of the app
-  const ANDROID_BROWSER = 'intent://www.linkedin.com/in/me/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(ME) + ';end';
 
   const store = {
     get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
@@ -115,6 +108,11 @@
   let noBackend = false;   // true on a static host (GitHub Pages) when config.js has no endpoint yet
 
   function t(k) { return T[lang][k]; }
+  // In Arabic text, keep each English label in brackets, e.g. (Share profile via), whole and in order:
+  // isolate it from the Arabic around it and stop it breaking across lines.
+  function isolateLatin(v) {
+    return v.replace(/\(([A-Za-z][^()]*)\)/g, (m, inner) => '\u2068(' + inner.replace(/ /g, '\u00A0') + ')\u2069');
+  }
   // A config value can be one text, or {ar: …, en: …}
   function pick(v) { return v && typeof v === 'object' && !Array.isArray(v) ? (v[lang] || v.ar || v.en) : v; }
 
@@ -133,7 +131,7 @@
     const d = document.documentElement;
     d.lang = lang; d.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.title = t('title');
-    document.querySelectorAll('[data-t]').forEach(el => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+    document.querySelectorAll('[data-t]').forEach(el => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = lang === 'ar' ? isolateLatin(v) : v; });
     $('consentText').textContent = t('consent')(String(pick(CFG.organiser) || '').trim());
     $('lang').textContent = lang === 'ar' ? 'English' : 'العربية';
     const dateBox = $('eventDate');
@@ -146,7 +144,6 @@
     }
     if (IS_MOBILE) {
       $('open').textContent = t('openM');
-      $('altTip').textContent = IS_ANDROID ? t('altAndroid') : t('altIOS');
     }
     renderCountries();
     if ($('done').classList.contains('show')) $('doneTitle').textContent = t('doneTitle')($('name').value.trim().split(' ')[0]);
@@ -293,9 +290,6 @@
   if (IS_MOBILE) {
     $('howMobile').hidden = false;
     $('howDesktop').hidden = true;
-    $('altWrap').hidden = false;
-    if (IS_ANDROID) $('alt').href = ANDROID_BROWSER;
-    else $('alt').hidden = true;          // iOS has no reliable way to force the browser; the tip explains long-press
   }
   const draft = store.get('lc-draft') || {};
   renderCountries();
@@ -308,7 +302,6 @@
 
   $('lang').addEventListener('click', () => { lang = lang === 'ar' ? 'en' : 'ar'; applyLang(); });
   $('open').addEventListener('click', () => { awaitingReturn = true; saveDraft(); });
-  $('alt').addEventListener('click', () => { awaitingReturn = true; saveDraft(); });
   $('paste').addEventListener('click', () => readClipboard(true));
   document.addEventListener('visibilitychange', onReturn);
   window.addEventListener('focus', onReturn);

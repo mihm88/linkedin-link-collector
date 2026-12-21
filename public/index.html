@@ -10,18 +10,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Marhey:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* Colours: Sudanese Professionals Club (black, green, red) + "Lamma 4" lettering (orange, amber) */
-:root{color-scheme:light dark;
+/* Light mode only. Colours from the "Lamma 4" lettering (orange, amber, black outline) + the club logo */
+:root{color-scheme:light;
   --green:#0b6b2e;--red:#c8102e;--orange:#f05a22;--amber:#f5951f;--black:#111;
   --bg:light-dark(#fff,#121212);--grid:light-dark(#00000012,#ffffff12);
   --card:light-dark(#fff,#1b1b1b);--ink:light-dark(#111,#f3f3f3);--muted:light-dark(#5b5b5b,#a9a9a9);
   --line:light-dark(#dedede,#333);--edge:light-dark(#111,#e9e9e9);
   --ok:light-dark(#0b6b2e,#5fd38a);--err:light-dark(#c8102e,#ff8a8a);--soft:light-dark(#fff4e6,#2a2117);--link:light-dark(#0b6b2e,#5fd38a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;
   background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
-.flag{height:8px;background:linear-gradient(90deg,var(--edge) 0 33.3%,var(--green) 33.3% 66.6%,var(--red) 66.6%)}
+.flag{height:10px;background:linear-gradient(90deg,var(--orange) 0 50%,var(--amber) 50%);border-bottom:2px solid #111}
 .wrap{max-width:620px;margin:0 auto}
 header{padding:16px 16px 0}
 .top{display:flex;justify-content:flex-end;margin-bottom:12px}
@@ -34,11 +34,11 @@ header{padding:16px 16px 0}
 h1{font-family:Marhey,"IBM Plex Sans Arabic",sans-serif;font-size:clamp(26px,6.4vw,36px);line-height:1.4;margin:0 0 8px;font-weight:700;color:#111}
 .hero p{margin:0 auto;color:#444;max-width:46ch;font-size:15px}
 main{padding:22px 16px 48px}
-.card{background:var(--card);border:2px solid var(--edge);border-radius:24px;padding:22px}
+.card{background:var(--card);border:2px solid var(--edge);border-radius:24px;padding:22px;box-shadow:6px 6px 0 var(--orange)}
 section+section{border-top:2px dashed var(--line);margin-top:22px;padding-top:22px}
 h2{font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
-h2 .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--amber);color:#111;border:2px solid #111;display:grid;place-items:center;font-size:14px;font-weight:700}
-h2 .n.done{background:var(--green);color:#fff}
+h2 .n{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:#111;border:2px solid #111;display:grid;place-items:center;font-size:14px;font-weight:700}
+h2 .n.done{background:var(--orange)}
 .hint{color:var(--muted);font-size:14px;margin:0 0 14px}
 label{display:block;font-weight:500;margin:12px 0 6px}
 input[type=text],input[type=tel],input[type=url],select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);min-height:50px}
@@ -49,7 +49,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,su
 #li{direction:ltr;text-align:left}
 button,.btn{font:inherit;font-weight:700;border-radius:14px;min-height:50px;padding:10px 18px;cursor:pointer;border:2px solid var(--edge);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .08s}
 button:active,.btn:active{transform:translate(2px,2px)}
-.primary{background:var(--orange);color:#111;border-color:#111;box-shadow:3px 3px 0 #111}
+.primary{background:var(--amber);color:#111;border-color:#111;box-shadow:3px 3px 0 #111}
 .ghost{background:transparent;color:var(--ink)}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}
 .row>*{flex:1 1 200px}
@@ -62,19 +62,16 @@ details ol{margin:0 0 12px;padding-inline-start:20px;font-size:15px}
 .steps-m{margin:12px 0 0;padding:12px 14px;padding-inline-start:34px;background:var(--soft);border-radius:14px;font-size:15px}
 .steps-m li+li{margin-top:6px}
 .steps-m li::marker{color:var(--orange);font-weight:700}
-.alt{margin:10px 0 0;font-size:14px}
-.alt a{color:var(--link);display:inline-flex;align-items:center;min-height:44px;font-weight:500}
-.alt span{display:block;color:var(--muted)}
 .msg{font-size:14px;margin:8px 0 0;min-height:1.4em}
 .msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
-.chip{display:none;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:14px;background:light-dark(#e8f4ec,#16281c);color:var(--ink);font-size:15px}
+.chip{display:none;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:14px;background:#fff4e6;border:2px solid var(--amber);color:var(--ink);font-size:15px}
 .chip.show{display:flex}
-.chip svg{flex:none;color:var(--ok)}
+.chip svg{flex:none;color:var(--orange)}
 .chip b{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
 .consent{display:flex;gap:12px;align-items:flex-start;margin:6px 0;font-weight:400;cursor:pointer}
-.consent input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--green)}
+.consent input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--orange)}
 .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#submit{width:100%;margin-top:14px;font-size:17px;background:var(--green);color:#fff;border-color:#111;box-shadow:3px 3px 0 #111}
+#submit{width:100%;margin-top:14px;font-size:18px;background:var(--orange);color:#111;border-color:#111;box-shadow:3px 3px 0 #111}
 #submit[disabled]{opacity:.6;cursor:wait}
 .verify{display:none;margin-bottom:6px}
 .verify.show{display:block}
@@ -133,18 +130,18 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:18px;max-w
               <button type="button" class="ghost" id="paste" data-t="paste">الصق رابطي</button>
             </div>
             <ol class="steps-m" id="howMobile" hidden>
-              <li data-t="m1">سيفتح تطبيق LinkedIn. إن لم تظهر صفحتك، اضغط صورتك ← «عرض الملف الشخصي».</li>
-              <li data-t="m2">اضغط زر «المزيد» (…) في صفحتك.</li>
-              <li data-t="m3">اختر «مشاركة الملف الشخصي عبر…» أو «إرسال الملف الشخصي» ← «نسخ» أو «نسخ الرابط».</li>
-              <li data-t="m4">ارجع إلى هذه الصفحة (زر الرجوع أو من التطبيقات المفتوحة) واضغط «الصق رابطي».</li>
+              <li data-t="m1">سيفتح تطبيق LinkedIn. إن لم تظهر صفحتك: اضغط صورتك أعلى الشاشة ← «عرض الملف الشخصي» (View profile).</li>
+              <li data-t="m2">في صفحتك اضغط زر «المزيد» (…) More، وهو بجانب زر «إضافة قسم» (Add section).</li>
+              <li data-t="m3">اختر «مشاركة الملف الشخصي عبر» (Share profile via) ← «نسخ» (Copy). قد يظهر باسم «نسخ رابط الملف الشخصي».</li>
+              <li data-t="m4">لا تجد خيار المشاركة؟ من القائمة نفسها اختر «معلومات الاتصال» (Contact info)، وانسخ الرابط تحت «ملفك الشخصي» (Your Profile)، أو اكتبه في خانة الرابط بالأسفل.</li>
+              <li data-t="m5">ارجع إلى هذه الصفحة واضغط «الصق رابطي». ما كتبته محفوظ.</li>
             </ol>
-            <p class="alt" id="altWrap" hidden><a id="alt" target="_blank" rel="noopener" data-t="altBtn">لا تريد التطبيق؟ افتحها في المتصفح</a><span id="altTip"></span></p>
             <details id="howDesktop">
               <summary data-t="howTitle">كيف أنسخ الرابط؟</summary>
               <ol>
-                <li data-t="how1">على الكمبيوتر: بعد فتح صفحتك، انسخ العنوان من شريط المتصفح (Ctrl+C).</li>
-                <li data-t="how2">في تطبيق الجوال: افتح ملفك الشخصي ← زر «المزيد» (…) ← «مشاركة الملف الشخصي» أو «إرسال الملف الشخصي» ← «نسخ الرابط».</li>
-                <li data-t="how3">إذا لم تكن مسجّل الدخول، سجّل الدخول أولاً ثم اضغط زر الفتح مرة أخرى.</li>
+                <li data-t="how1">على الكمبيوتر: بعد فتح صفحتك انسخ العنوان من شريط المتصفح (Ctrl+C)، أو من «الملف الشخصي العام وعنوان URL» (Public profile & URL) أعلى صفحتك.</li>
+                <li data-t="how2">في تطبيق الجوال: صفحتك ← «المزيد» (…) بجانب «إضافة قسم» ← «مشاركة الملف الشخصي عبر» ← «نسخ». أو: «المزيد» ← «معلومات الاتصال» ← الرابط تحت «ملفك الشخصي».</li>
+                <li data-t="how3">إذا لم تكن مسجّل الدخول، سجّل الدخول أولًا ثم اضغط زر الفتح مرة أخرى.</li>
               </ol>
             </details>
             <label for="li" data-t="liLabel">رابط الحساب</label>
@@ -163,7 +160,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:18px;max-w
         </div>
 
         <div id="done" aria-live="polite">
-          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0b6b2e" stroke="#111" stroke-width="2"/><path d="M20 33l8 8 16-17" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f05a22" stroke="#111" stroke-width="2"/><path d="M20 33l8 8 16-17" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <h2 id="doneTitle"></h2>
           <p data-t="doneText">تم حفظ بياناتك. يمكنك إغلاق هذه الصفحة.</p>
           <div class="chip show"><b id="doneLink"></b></div>

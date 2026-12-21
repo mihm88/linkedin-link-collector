@@ -118,7 +118,7 @@ async function localConfig(c) {
     // Phones: app-copy steps shown, browser fallback (intent: link on Android, long-press tip on iPhone)
     const { devices } = require('playwright');
     for (const dev of ['Pixel 7', 'iPhone 14']) {
-      const mctx = await localConfig(await browser.newContext(Object.assign({}, devices[dev], SHOTS ? {} : { deviceScaleFactor: 1 })));
+      const mctx = await localConfig(await browser.newContext(Object.assign({}, devices[dev], { colorScheme: 'dark' }, SHOTS ? {} : { deviceScaleFactor: 1 })));
       const mp = await mctx.newPage();
       mp.on('pageerror', e => errors.push(dev + ': ' + e.message));
       await mp.goto(`${BASE}/`);
@@ -126,16 +126,11 @@ async function localConfig(c) {
       assert.ok(!(await mp.isVisible('#howDesktop')), dev + ' desktop steps hidden');
       assert.strictEqual(await mp.textContent('#open'), 'افتح LinkedIn وانسخ رابطي');
       assert.ok(await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth), dev + ' width');
-      if (dev === 'Pixel 7') {
-        assert.ok((await mp.getAttribute('#alt', 'href')).startsWith('intent://www.linkedin.com/in/me/#Intent;scheme=https;package=com.android.chrome;'));
-        if (SHOTS) await (await mp.$('#n2')).evaluate(e => e.closest('section').scrollIntoView());
-        if (SHOTS) await mp.screenshot({ path: path.join(SHOTS, 'android.png') });
-      } else {
-        assert.ok(!(await mp.isVisible('#alt')), 'no browser link on iPhone');
-        assert.ok((await mp.textContent('#altTip')).includes('مطوّلًا'));
-        if (SHOTS) await (await mp.$('#n2')).evaluate(e => e.closest('section').scrollIntoView());
-        if (SHOTS) await mp.screenshot({ path: path.join(SHOTS, 'iphone.png') });
-      }
+      assert.strictEqual(await mp.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(255, 255, 255)', dev + ': light even in dark mode');
+      assert.strictEqual(await mp.$('#alt'), null, dev + ': no open-in-browser link');
+      assert.ok((await mp.textContent('#howMobile')).includes('إضافة قسم'), dev + ': steps mention Add section');
+      if (SHOTS) await (await mp.$('#n2')).evaluate(e => e.closest('section').scrollIntoView());
+      if (SHOTS) await mp.screenshot({ path: path.join(SHOTS, dev === 'Pixel 7' ? 'android.png' : 'iphone.png') });
       await mctx.close();
     }
 
